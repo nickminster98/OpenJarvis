@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # Priority order: local first, then cloud.
-TTS_BACKEND_ORDER = ("kokoro", "openai_tts", "cartesia", "elevenlabs")
+TTS_BACKEND_ORDER = ("kokoro", "openai_tts", "cartesia", "elevenlabs", "fish_audio")
 
 # Voice IDs are backend-specific and NOT portable. ``speech.voice_id`` applies
 # only to ``speech.tts_backend``; if synthesis falls back to another backend we
@@ -28,6 +28,7 @@ BACKEND_DEFAULT_VOICE = {
     "openai_tts": "onyx",  # deepest OpenAI preset
     "cartesia": "",  # no safe static default; let Cartesia choose
     "elevenlabs": _ELEVENLABS_VOICE_ID,
+    "fish_audio": "",  # empty lets Fish Audio use its default voice
 }
 
 
